@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import ConfettiOnLoad from "./confetti";
+import { HOME_DESCRIPTION, HOME_TITLE } from "./content";
 
 const TABNEWS_URL = "https://www.tabnews.com.br";
 
@@ -41,12 +42,8 @@ export default function Home() {
   return (
     <main className="construcao">
       <ConfettiOnLoad />
-      <h1>EM CONSTRUÇÃO...</h1>
-      <p>
-        Estamos neste exato momento reconstruindo o TabNews, um lugar na
-        internet para quem trabalha com tecnologia e precisa consumir conteúdos
-        com valor concreto
-      </p>
+      <h1>{HOME_TITLE}</h1>
+      <p>{HOME_DESCRIPTION}</p>
       <Suspense
         fallback={
           <p>Total de conteúdos publicados no TabNews: carregando...</p>
