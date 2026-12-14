@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
+import { HOME_DESCRIPTION, HOME_TITLE } from "./content";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "TabNews (Em Construção...)",
-  description:
-    "Estamos reconstruindo o TabNews, um lugar na internet para quem trabalha com tecnologia e precisa consumir conteúdos com valor concreto.",
+  title: `TabNews (${HOME_TITLE})`,
+  description: HOME_DESCRIPTION,
 };
 
 export const viewport: Viewport = {

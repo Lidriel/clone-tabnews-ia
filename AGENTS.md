@@ -14,6 +14,7 @@ Package manager: npm.
 npm run dev           # start Next.js dev server
 npm run build         # production build
 npm start             # serve the production build
+npm test              # build and run the Vitest suite against the production server
 npm run lint          # run ESLint
 npm run format        # format with Prettier
 npm run format:check  # check Prettier formatting
