@@ -52,7 +52,7 @@ export default function ConfettiOnLoad() {
     <ReactConfetti
       width={size.width}
       height={size.height}
-      numberOfPieces={150}
+      numberOfPieces={400}
       recycle={false}
       onConfettiComplete={() => setFinished(true)}
       style={{ position: "fixed", zIndex: 10, pointerEvents: "none" }}
