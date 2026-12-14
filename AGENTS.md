@@ -11,10 +11,18 @@ Guidance for AI agents working in this repository.
 Package manager: npm.
 
 ```bash
-npm run dev    # start Next.js dev server
-npm run build  # production build
-npm start      # serve the production build
+npm run dev           # start Next.js dev server
+npm run build         # production build
+npm start             # serve the production build
+npm run lint          # run ESLint
+npm run format        # format with Prettier
+npm run format:check  # check Prettier formatting
 ```
+
+## Quality gate
+
+- Local: husky runs `lint-staged` on `pre-commit`, applying ESLint and Prettier to staged files.
+- Remote: the GitHub Actions workflow `.github/workflows/ci.yml` runs ESLint and Prettier on pull requests.
 
 ## Stack & Architecture
 

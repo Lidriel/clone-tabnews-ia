@@ -41,7 +41,7 @@ export default function Home() {
   return (
     <main className="construcao">
       <ConfettiOnLoad />
-      <h1>Em Construção</h1>
+      <h1>EM CONSTRUÇÃO...</h1>
       <p>
         Estamos neste exato momento reconstruindo o TabNews, um lugar na
         internet para quem trabalha com tecnologia e precisa consumir conteúdos
