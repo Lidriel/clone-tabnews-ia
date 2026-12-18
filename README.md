@@ -2,12 +2,8 @@
 [REACT__BADGE]: https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black
 [TYPESCRIPT__BADGE]: https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white
 [POSTGRES__BADGE]: https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white
-[VITEST__BADGE]: https://img.shields.io/badge/Vitest-6E9F18?style=for-the-badge&logo=vitest&logoColor=white
-[ESLINT__BADGE]: https://img.shields.io/badge/ESLint-4B32C3?style=for-the-badge&logo=eslint&logoColor=white
-[PRETTIER__BADGE]: https://img.shields.io/badge/Prettier-F7B93E?style=for-the-badge&logo=prettier&logoColor=black
-[NODEJS__BADGE]: https://img.shields.io/badge/Node.js-5FA04E?style=for-the-badge&logo=nodedotjs&logoColor=white
 
-<p align="center"> <img src="./app/icon.svg" alt="logo" width="100px" >
+<p align="center"><img src="./app/icon.svg" alt="logo" width="100"></p>
 <h1 align="center" style="font-weight: bold;">clone-tabnews-ia</h1>
 <div align="center">
 
@@ -15,10 +11,6 @@
 ![REACT][REACT__BADGE]
 ![TYPESCRIPT][TYPESCRIPT__BADGE]
 ![POSTGRES][POSTGRES__BADGE]
-![VITEST][VITEST__BADGE]
-![ESLINT][ESLINT__BADGE]
-![PRETTIER][PRETTIER__BADGE]
-![NODEJS][NODEJS__BADGE]
 
 </div>
 
@@ -47,7 +39,7 @@ O projeto está em desenvolvimento. No estado atual, a aplicação conta com uma
 
 Aplicação fullstack única em **Next.js 16** (App Router) com **React 19** e **TypeScript** em modo estrito. O frontend, a API e o acesso ao banco vivem na mesma pasta `app/`; os testes E2E ficam em `tests/`. O banco é **PostgreSQL 19.0**, acessado diretamente com o pacote `pg` (sem ORM).
 
-As dependências completas e suas versões estão em [`package.json`](./package.json). Principais ferramentas: **Vitest** (testes), **ESLint** e **Prettier** (qualidade de código), **Husky** + **lint-staged** (pre-commit).
+O [`package.json`](./package.json) lista as dependências com ranges de versão; as versões exatas instaladas estão em [`package-lock.json`](./package-lock.json). Principais ferramentas: **Vitest** (testes), **ESLint** e **Prettier** (qualidade de código), **Husky** + **lint-staged** (pre-commit).
 
 **Ambiente**
 
@@ -112,7 +104,7 @@ Principais funcionalidades implementadas até o momento:
 | <kbd>Contador do TabNews</kbd> | Busca o total de conteúdos publicados na API pública do TabNews (cache de 60s e timeout de 5s) e exibe uma mensagem de fallback em caso de erro. |
 | <kbd>Tema claro/escuro</kbd>   | Acompanha a preferência do sistema (`prefers-color-scheme`).                                                                                     |
 | <kbd>API de status</kbd>       | Rota <kbd>GET /api/v1/status</kbd> que reporta a data atual e o estado do banco de dados.                                                        |
-| <kbd>Página 404</kbd>          | Retorna 404 para endereços inexistentes.                                                                                                         |
+| <kbd>Página 404</kbd>          | Exibe a página 404 em português para endereços inexistentes.                                                                                     |
 | <kbd>Testes E2E</kbd>          | Testes automatizados contra o servidor de produção e o banco real, executados localmente e na CI.                                                |
 
 <h2 id="api">🔌 API</h2>
@@ -123,7 +115,7 @@ Rotas de API sob `/api/v1`, implementadas como Route Handlers do Next.js.
 | ------ | ---------------- | ---------------------------------------------------------------------- |
 | GET    | `/api/v1/status` | Retorna a data atual e as informações de conexão com o banco de dados. |
 
-#### GET `/api/v1/status`
+### GET `/api/v1/status`
 
 - **Request Payload:** nenhum corpo necessário.
 - **Headers da resposta:** `Cache-Control: no-store`.
@@ -162,6 +154,7 @@ Rotas de API sob `/api/v1`, implementadas como Route Handlers do Next.js.
 - As credenciais locais (`POSTGRES_HOST`, `POSTGRES_PORT`, `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`) já aparecem no `.env.development` acima.
 - `DATABASE_URL`: string de conexão completa; quando definida, tem precedência sobre as variáveis `POSTGRES_*`.
 - `POSTGRES_SSL`: `true` habilita SSL, `false` desabilita; quando ausente, o padrão é desligado.
+- `sslmode` dentro de `DATABASE_URL` (ex.: `?sslmode=require`): também habilita SSL e tem precedência sobre `POSTGRES_SSL`.
 
 **Estrutura do banco de dados**
 
