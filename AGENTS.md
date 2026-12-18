@@ -25,6 +25,8 @@ docker compose up -d  # start local PostgreSQL 19.0 (used by the app and tests)
 
 - Local PostgreSQL 19.0 runs in Docker via `docker-compose.yml` (`docker compose up -d`).
 - Container credentials come from `.env.development`, which is gitignored: `POSTGRES_HOST=localhost`, `POSTGRES_PORT=5432`, `POSTGRES_DB=local_db`, `POSTGRES_USER=postgres`, `POSTGRES_PASSWORD=local_password`.
+- When `DATABASE_URL` is defined (e.g. Neon on Vercel Preview), it takes precedence over the separate `POSTGRES_*` credentials.
+- SSL is enabled with `POSTGRES_SSL=true` (or via `sslmode` in `DATABASE_URL`); `POSTGRES_SSL=false` disables it; the default is off.
 - In CI, the same values are provided as environment variables plus a `postgres:19.0` service container.
 
 ## Testing rules (E2E)
