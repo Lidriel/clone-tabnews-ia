@@ -12,9 +12,13 @@ describe("rotas da aplicação", () => {
     expect(html).toMatch(/<h1[^>]*>Em Construção\.\.\.<\/h1>/);
   });
 
-  it("endereço inexistente responde 404", async () => {
+  it("endereço inexistente responde 404 em português", async () => {
     const response = await fetch(`${BASE_URL}/endereco-que-nao-existe`);
 
     expect(response.status).toBe(404);
+
+    const html = await response.text();
+
+    expect(html).toMatch(/<h1[^>]*>Página não encontrada<\/h1>/);
   });
 });
