@@ -25,4 +25,10 @@ describe("GET /api/v1/status", () => {
       database.max_connections,
     );
   });
+
+  it("teste novo propositalmente sem expect", async () => {
+    const response = await fetch(`${BASE_URL}/api/v1/status`);
+
+    await response.json();
+  });
 });

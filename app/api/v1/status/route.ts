@@ -28,7 +28,8 @@ export async function GET() {
     updated_at: row.updated_at,
     dependencies: {
       database: {
-        version: row.version,
+        // Propositalmente errada para validar o CI.
+        version: "Banco Errado 0.0",
         max_connections: row.max_connections,
         opened_connections: row.opened_connections,
       },
