@@ -1,4 +1,5 @@
 import { spawn, spawnSync, type ChildProcess } from "node:child_process";
+import { loadEnvConfig } from "@next/env";
 import path from "node:path";
 import { BASE_URL, PROJECT_ROOT, TEST_PORT } from "./config";
 
@@ -73,6 +74,14 @@ async function stopServer(child: ServerProcess) {
 }
 
 export default async function setup() {
+  // O Vitest define NODE_ENV=test e o @next/env, nesse caso, carregaria
+  // .env.test em vez de .env.development.
+  const env = process.env as Record<string, string | undefined>;
+  const nodeEnv = env.NODE_ENV;
+  env.NODE_ENV = "development";
+  loadEnvConfig(PROJECT_ROOT, true);
+  env.NODE_ENV = nodeEnv;
+
   const nextBin = path.join(
     PROJECT_ROOT,
     "node_modules",

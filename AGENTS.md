@@ -18,12 +18,25 @@ npm test              # build and run the Vitest suite against the production se
 npm run lint          # run ESLint
 npm run format        # format with Prettier
 npm run format:check  # check Prettier formatting
+docker compose up -d  # start local PostgreSQL 19.0 (used by the app and tests)
 ```
+
+## Database
+
+- Local PostgreSQL 19.0 runs in Docker via `docker-compose.yml` (`docker compose up -d`).
+- Container credentials come from `.env.development`, which is gitignored: `POSTGRES_HOST=localhost`, `POSTGRES_PORT=5432`, `POSTGRES_DB=local_db`, `POSTGRES_USER=postgres`, `POSTGRES_PASSWORD=local_password`.
+- In CI, the same values are provided as environment variables plus a `postgres:19.0` service container.
+
+## Testing rules (E2E)
+
+- Every route (pages and API routes) must have an E2E test.
+- E2E tests must hit the real server (the production build started by `tests/global-setup.ts`) and the real database; do not mock the database or the HTTP layer.
+- Tests live under `tests/` and are matched by `tests/**/*.test.ts`.
 
 ## Quality gate
 
 - Local: husky runs `lint-staged` on `pre-commit`, applying ESLint and Prettier to staged files.
-- Remote: the GitHub Actions workflow `.github/workflows/ci.yml` runs ESLint and Prettier on pull requests.
+- Remote: the GitHub Actions workflow `.github/workflows/ci.yml` runs ESLint, Prettier and Vitest (`npm test`, with a PostgreSQL service) on pull requests.
 
 ## Browser testing (Chrome DevTools MCP)
 
