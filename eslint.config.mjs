@@ -8,6 +8,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
+    // Vitest rules apply only to test files (not app code or config files).
     files: ["tests/**/*.test.ts"],
     ...vitest.configs.recommended,
   },

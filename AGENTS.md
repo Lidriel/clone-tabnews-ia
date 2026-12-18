@@ -34,6 +34,8 @@ docker compose up -d  # start local PostgreSQL 19.0 (used by the app and tests)
 - Every route (pages and API routes) must have an E2E test.
 - E2E tests must hit the real server (the production build started by `tests/global-setup.ts`) and the real database; do not mock the database or the HTTP layer.
 - Tests live under `tests/` and are matched by `tests/**/*.test.ts`.
+- Managed providers and local Postgres can return different shapes/values for the same query — assert the contract, not exact provider output. For example, `version()` on Neon may return `"19.0 (d8408e8d)"` without the `"PostgreSQL "` prefix seen on local/CI Postgres, and `max_connections`/`opened_connections` vary by provider; use tolerant regexes/ranges (e.g. `/^(PostgreSQL\s+)?\d+\.\d+/i`).
+- Keep `DATABASE_URL` isolated per environment: it takes precedence over `POSTGRES_*`, so never run tests with the production `DATABASE_URL` set. Tests must use only the local Docker database (`.env.development`) or the CI `postgres:19.0` service — never point the test suite at production data.
 
 ## Quality gate
 
